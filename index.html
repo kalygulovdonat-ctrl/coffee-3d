@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зерно — обжарщики кофе с подпиской</title>
+<meta name="description" content="Свежеобжаренный кофе по подписке. Покрутите ручку обжарки, выберите страну и соберите свою подписку.">
+<meta name="theme-color" content="#f3e9d8">
+<meta property="og:title" content="Зерно — обжарщики кофе">
+<meta property="og:description" content="Покрутите ручку обжарки и соберите свою подписку.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@600;800&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading">
+<a class="skip" href="#sub">Перейти к подписке</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="logo" href="#hero">зерно<i></i></a>
+  <nav class="top__nav" aria-label="Основная навигация">
+    <a href="#origins">Сорта</a>
+    <a href="#roast">Обжарка</a>
+    <a href="#sub">Подписка</a>
+  </nav>
+  <a class="btn btn--small" href="#sub">Собрать подписку</a>
+</header>
+
+<main>
+  <section class="sec sec--hero" id="hero" data-form="0">
+    <div class="copy">
+      <p class="cap">Обжариваем по вторникам · отправляем в среду</p>
+      <h1>Кофе, который ещё <em>помнит</em> огонь</h1>
+      <p class="lead">Между обжаркой и&nbsp;вашей чашкой — не&nbsp;больше десяти дней. Поводите курсором по&nbsp;зёрнам: они настоящие, просто цифровые.</p>
+      <div class="actions">
+        <a class="btn" href="#sub">Собрать подписку</a>
+        <a class="link" href="#roast">Покрутить обжарку ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--origins" id="origins" data-form="1">
+    <header class="head">
+      <p class="cap">01 · Сорта</p>
+      <h2>Три страны, три <em>характера</em></h2>
+    </header>
+    <ul class="origins" id="originList"></ul>
+  </section>
+
+  <section class="sec sec--right" id="roast" data-form="2">
+    <div class="panel">
+      <p class="cap">02 · Обжарка</p>
+      <h2>Крутите — зёрна <em>темнеют</em></h2>
+      <div class="roast">
+        <div class="roast__read"><b id="rName">Средняя</b><span><b id="rTemp">212</b> °C · <b id="rTime">10:30</b> мин</span></div>
+        <input id="rRange" type="range" min="0" max="100" value="48" aria-label="Степень обжарки">
+        <div class="roast__scale" aria-hidden="true"><span>Зелёное</span><span>Светлая</span><span>Средняя</span><span>Тёмная</span></div>
+        <p class="roast__notes">Во вкусе: <b id="rNotes"></b></p>
+        <p class="roast__for" id="rFor"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sub" data-form="3">
+    <div class="panel">
+      <p class="cap">03 · Подписка</p>
+      <h2>Соберите <em>свою</em></h2>
+      <fieldset class="pick"><legend>Сорт</legend><div class="seg" id="sOrigin"></div></fieldset>
+      <fieldset class="pick"><legend>Помол</legend><div class="seg" id="sGrind"></div></fieldset>
+      <fieldset class="pick"><legend>Сколько</legend><div class="seg" id="sSize"></div></fieldset>
+      <fieldset class="pick"><legend>Как часто</legend><div class="seg" id="sFreq"></div></fieldset>
+      <div class="total"><span class="cap">За доставку</span><b id="price"></b></div>
+      <button class="btn btn--wide" id="go" type="button">Оформить подписку</button>
+      <p class="note" id="note" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="sec sec--outro" id="outro" data-form="4">
+    <h2 class="big">Паузу, отмену и&nbsp;смену сорта — <em>в&nbsp;один клик</em></h2>
+    <footer class="foot"><span>© 2027 Зерно</span><span>Обжарочный цех · ул. Примерная, 5</span><a href="mailto:hello@example.com">hello@example.com</a></footer>
+  </section>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
